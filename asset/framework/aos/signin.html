@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC MASTER | ចូលប្រើ</title>
+
+    <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+<body>
+
+<section class="login-section">
+
+    <div class="login-box">
+
+        <h1 class="login-logo">PC MASTER</h1>
+
+        <div class="login-switch">
+
+            <button class="switch-btn active" onclick="showLogin()">
+                ចូលប្រើ
+            </button>
+
+            <button class="switch-btn" onclick="showSignup()">
+                ចុះឈ្មោះ
+            </button>
+
+        </div>
+
+        <div id="loginForm">
+
+            <h2>ស្វាគមន៍ការត្រឡប់មកវិញ</h2>
+
+            <p>ចូលប្រើប្រាស់គណនីរបស់អ្នក</p>
+
+            <form onsubmit="loginUser(event)">
+
+                <input
+                    id="loginEmail"
+                    type="email"
+                    placeholder="អាសយដ្ឋានអ៊ីមែល"
+                    required>
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="លេខសម្ងាត់"
+                    required>
+
+                <div class="forgot-password">
+                    <a href="/asset/framework/aos/forget-password.html">
+                        ភ្លេចលេខសម្ងាត់?
+                    </a>
+                </div>
+
+                <button class="login-btn" type="submit">
+                    ចូលប្រើ
+                </button>
+
+            </form>
+
+        </div>
+
+        <div id="signupForm" style="display:none;">
+
+            <h2>បង្កើតគណនី</h2>
+
+            <p>បង្កើតគណនី PC MASTER របស់អ្នក</p>
+
+            <form onsubmit="saveUser(event)">
+
+                <input
+                    id="fullName"
+                    type="text"
+                    placeholder="ឈ្មោះពេញ"
+                    required>
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="អាសយដ្ឋានអ៊ីមែល"
+                    required>
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="លេខសម្ងាត់"
+                    required>
+
+                <input
+                    type="password"
+                    placeholder="បញ្ជាក់លេខសម្ងាត់"
+                    required>
+
+                <button class="login-btn" type="submit">
+                    ចុះឈ្មោះ
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// ---------------- SWITCH ----------------
+
+const login = document.getElementById("loginForm");
+const signup = document.getElementById("signupForm");
+const buttons = document.querySelectorAll(".switch-btn");
+
+function showLogin(){
+
+    login.style.display = "block";
+    signup.style.display = "none";
+
+    buttons[0].classList.add("active");
+    buttons[1].classList.remove("active");
+
+}
+
+function showSignup(){
+
+    login.style.display = "none";
+    signup.style.display = "block";
+
+    buttons[1].classList.add("active");
+    buttons[0].classList.remove("active");
+
+}
+
+
+// ---------------- SIGN UP ----------------
+
+function saveUser(event){
+
+    event.preventDefault();
+
+    localStorage.setItem(
+        "fullName",
+        document.getElementById("fullName").value
+    );
+
+    localStorage.setItem(
+        "email",
+        document.getElementById("email").value
+    );
+
+    localStorage.setItem(
+        "password",
+        document.getElementById("password").value
+    );
+
+    alert("គណនីត្រូវបានបង្កើតដោយជោគជ័យ!");
+
+    window.location.href="/home.html";
+
+}
+
+
+// ---------------- LOGIN ----------------
+
+function loginUser(event){
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    const savedEmail = localStorage.getItem("email");
+    const savedPassword = localStorage.getItem("password");
+
+    if(email === savedEmail && password === savedPassword){
+
+        alert("ការចូលប្រើប្រាស់បានជោគជ័យ!");
+
+        window.location.href="/home.html";
+
+    }
+    else{
+
+        alert("អ៊ីមែល ឬលេខសម្ងាត់មិនត្រឹមត្រូវឡើយ។");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

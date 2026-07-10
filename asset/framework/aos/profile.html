@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រវត្តិរូប - PC MASTER</title>
+    <link rel="stylesheet" href="/asset/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">PC MASTER</div>
+
+        <ul class="nav-links">
+            <li><a href="/home.html">ទំព័រដើម</a></li>
+            <li><a href="/asset/framework/aos/products.html">ផលិតផល</a></li>
+            <li><a href="/asset/framework/aos/gaming-pc.html">កុំព្យូទ័រហ្គេម</a></li>
+            <li><a href="/asset/framework/aos/components.html">គ្រឿងបន្លាស់</a></li>
+            <li><a href="/asset/framework/aos/about.html">អំពីយើង</a></li>
+            <li><a href="/asset/framework/aos/profile.html" class="active">ប្រវត្តិរូប</a></li>
+        </ul>
+
+        <a href="/asset/framework/aos/cart.html" class="btn">កន្ត្រកទំនិញ</a>
+    </nav>
+</header>
+
+<section class="profile-page">
+
+    <div class="profile-sidebar">
+
+        <h3>គណនី</h3>
+
+        <a class="side-item active" href="/asset/framework/aos/profile.html">👤 ប្រវត្តិរូប</a>
+        <a class="side-item" href="/asset/framework/aos/notification.html">🔔 ការជូនដំណឹង</a>
+        <a class="side-item" href="/asset/framework/aos/wishlist.html">❤️ បញ្ជីប្រាថ្នា</a>
+        <a class="side-item" href="/asset/framework/aos/forget-password.html">🔑 ផ្លាស់ប្តូរពាក្យសម្ងាត់</a>
+        <a class="side-item" href="#" onclick="logout()">🚪 ចាកចេញ</a>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <h2>ប្រវត្តិរូបរបស់ខ្ញុំ</h2>
+        </div>
+
+        <div class="profile-content">
+
+            <div class="profile-avatar">
+                <img src="/asset/image/images.png" alt="Profile Picture">
+            </div>
+            <div class="profile-info">
+
+                <div class="form-group">
+                    <label>ឈ្មោះពេញ</label>
+                    <input type="text" id="profileName">
+                </div>
+
+                <div class="form-group">
+                    <label>អ៊ីមែល</label>
+                    <input type="email" id="profileEmail">
+                </div>
+
+                <div class="form-group">
+                    <label>ភេទ</label>
+                    <select id="profileGender">
+                        <option value="">ជ្រើសរើសភេទ</option>
+                        <option value="Male">ប្រុស</option>
+                        <option value="Female">ស្រី</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>លេខទូរស័ព្ទ</label>
+                    <input type="text" id="profilePhone">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>អាសយដ្ឋាន</label>
+                    <textarea id="profileAddress" rows="3"></textarea>
+                </div>
+
+                <div class="full-width">
+                    <button class="edit-btn" type="button" onclick="saveProfile()">
+                        រក្សាទុកការផ្លាស់ប្តូរ
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>PC Store</h3>
+            <p>
+                រៀបចំប្រព័ន្ធកុំព្យូទ័រហ្គេមក្នុងក្តីស្រមៃរបស់អ្នកជាមួយកុំព្យូទ័រដែលមានដំណើរការខ្ពស់
+                កាតក្រាហ្វិក អង្គដំណើរការ និងគ្រឿងបន្ទាប់បន្សំក្នុងតម្លៃល្អបំផុត។
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>តំណភ្ជាប់រហ័ស</h3>
+            <a href="home.html">ទំព័រដើម</a>
+            <a href="products.html">ផលិតផល</a>
+            <a href="accessories.html">គ្រឿងបន្ទាប់បន្សំ</a>
+            <a href="contact.html">ទំនាក់ទំនង</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>សេវាកម្មអតិថិជន</h3>
+            <a href="#">មជ្ឈមណ្ឌលជំនួយ</a>
+            <a href="#">ព័ត៌មានដឹកជញ្ជូន</a>
+            <a href="#">ការប្តូរទំនិញវិញ</a>
+            <a href="#">ការតាមដានការបញ្ជាទិញ</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>ទាក់ទងមកយើង</h3>
+            <p>អ៊ីមែល: support@pcstore.com</p>
+            <p>ទូរស័ព្ទ: +855 012 345 678</p>
+            <p>ទីតាំង: ភ្នំពេញ, ប្រទេសកម្ពុជា</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 PC Store. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </div>
+
+</footer>
+
+<script>
+
+// ---------------- LOAD PROFILE ----------------
+
+document.getElementById("profileName").value =
+    localStorage.getItem("fullName") || "";
+
+document.getElementById("profileEmail").value =
+    localStorage.getItem("email") || "";
+
+document.getElementById("profileGender").value =
+    localStorage.getItem("gender") || "";
+
+document.getElementById("profilePhone").value =
+    localStorage.getItem("phone") || "";
+
+document.getElementById("profileAddress").value =
+    localStorage.getItem("address") || "";
+
+
+// ---------------- SAVE PROFILE ----------------
+
+function saveProfile(){
+
+    localStorage.setItem(
+        "fullName",
+        document.getElementById("profileName").value
+    );
+
+    localStorage.setItem(
+        "email",
+        document.getElementById("profileEmail").value
+    );
+
+    localStorage.setItem(
+        "gender",
+        document.getElementById("profileGender").value
+    );
+
+    localStorage.setItem(
+        "phone",
+        document.getElementById("profilePhone").value
+    );
+
+    localStorage.setItem(
+        "address",
+        document.getElementById("profileAddress").value
+    );
+
+    alert("ប្រវត្តិរូបត្រូវបានធ្វើបច្ចុប្បន្នភាពដោយជោគជ័យ!");
+
+}
+
+
+// ---------------- LOGOUT ----------------
+
+function logout(){
+
+    localStorage.removeItem("fullName");
+    localStorage.removeItem("email");
+    localStorage.removeItem("gender");
+    localStorage.removeItem("phone");
+    localStorage.removeItem("address");
+
+    window.location.href = "/index.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កុំព្យូទ័រហ្គេមកម្រិតខ្ពស់ (High-End Gaming PC)</title>
+    <link rel="stylesheet" href="/asset/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">PC MASTER</div>
+
+        <ul class="nav-links">
+            <li><a href="/home.html">ទំព័រដើម</a></li>
+            <li><a href="/asset/framework/aos/products.html">ផលិតផល</a></li>
+            <li><a class="active" href="/asset/framework/aos/gaming-pc.html">កុំព្យូទ័រហ្គេម</a></li>
+            <li><a href="/asset/framework/aos/components.html">គ្រឿងបន្លាស់</a></li>
+            <li><a href="/asset/framework/aos/about.html">អំពីយើង</a></li>
+            <li><a href="/asset/framework/aos/profile.html">ប្រវត្តិរូប</a></li>
+        </ul>
+
+        <a href="/asset/framework/aos/cart.html" class="btn">កន្ត្រកទំនិញ</a>
+    </nav>
+</header>
+
+<section class="detail-page">
+    <div class="detail-container">
+
+        <div class="detail-image">
+            <img src="/asset/image/PC/3.jpg" alt="">
+        </div>
+
+        <div class="detail-info">
+            <h1>កុំព្យូទ័រហ្គេមកម្រិតខ្ពស់</h1>
+            <p class="price">$1999</p>
+
+            <p class="desc">
+                កុំព្យូទ័រហ្គេមដែលមានកម្លាំងខ្លាំង និងដំណើរការកំពូល សម្រាប់ការលេងហ្គេមក្នុងកម្រិតច្បាស់ខ្ពស់បំផុត និងការងារធ្ងន់ៗ។
+            </p>
+
+            <ul>
+                <li>គ្រឿងបន្លាស់មានដំណើរការខ្ពស់</li>
+                <li>GPU: RTX 4090</li>
+                <li>RAM: 16GB</li>
+                <li>អង្គផ្ទុកទិន្នន័យ: 512GB SSD</li>
+            </ul>
+            <div class="product-buttons">
+                <button class="detail-btn"
+                    onclick="addToCart(
+                    'កុំព្យូទ័រហ្គេមកម្រិតខ្ពស់ (High-End Gaming PC)',
+                    1999,
+                    '/asset/image/PC/3.jpg'
+                    )">
+                    ទិញឥឡូវនេះ
+                </button>
+                <button class="detail-btn"
+                    onclick="addToWishlist(
+                    'កុំព្យូទ័រហ្គេមកម្រិតខ្ពស់ (High-End Gaming PC)',
+                    1999,
+                    '/asset/image/PC/3.jpg'
+                    )">
+                    បន្ថែមទៅក្នុងបញ្ជីប្រាថ្នា
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>PC Store</h3>
+            <p>
+                រៀបចំប្រព័ន្ធកុំព្យូទ័រហ្គេមក្នុងក្តីស្រមៃរបស់អ្នកជាមួយកុំព្យូទ័រដែលមានដំណើរការខ្ពស់
+                កាតក្រាហ្វិក អង្គដំណើរការ និងគ្រឿងបន្ទាប់បន្សំក្នុងតម្លៃល្អបំផុត។
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>តំណភ្ជាប់រហ័ស</h3>
+            <a href="home.html">ទំព័រដើម</a>
+            <a href="products.html">ផលិតផល</a>
+            <a href="accessories.html">គ្រឿងបន្ទាប់បន្សំ</a>
+            <a href="contact.html">ទំនាក់ទំនង</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>សេវាកម្មអតិថិជន</h3>
+            <a href="#">មជ្ឈមណ្ឌលជំនួយ</a>
+            <a href="#">ព័ត៌មានដឹកជញ្ជូន</a>
+            <a href="#">ការប្តូរទំនិញវិញ</a>
+            <a href="#">ការតាមដានការបញ្ជាទិញ</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>ទាក់ទងមកយើង</h3>
+            <p>អ៊ីមែល: support@pcstore.com</p>
+            <p>ទូរស័ព្ទ: +855 012 345 678</p>
+            <p>ទីតាំង: ភ្នំពេញ, ប្រទេសកម្ពុជា</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 PC Store. រក្សាសិទ្ធិគ្រប់យ៉ាង持。</p>
+    </div>
+
+</footer>
+
+<script>
+
+function addToCart(name, price, image){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+
+        name:name,
+        price:price,
+        image:image
+
+    });
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    alert(name + " ត្រូវបានបន្ថែមទៅក្នុងកន្ត្រកទំនិញរបស់អ្នកហើយ!");
+
+}
+
+</script>
+
+<script>
+
+function addToWishlist(name, price, image){
+
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    // Prevent duplicate products
+    const exists = wishlist.some(item => item.name === name);
+
+    if(exists){
+        alert("ទំនិញនេះមាននៅក្នុងបញ្ជីប្រាថ្នារបស់អ្នករួចហើយ!");
+        return;
+    }
+
+    wishlist.push({
+        name: name,
+        price: price,
+        image: image
+    });
+
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+    alert(name + " ត្រូវបានបន្ថែមទៅក្នុងបញ្ជីប្រាថ្នារបស់អ្នកហើយ!");
+
+}
+
+</script>
+
+</body>
+</html>

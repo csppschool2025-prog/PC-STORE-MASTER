@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កន្ត្រកទំនិញ | PC MASTER</title>
+    <link rel="stylesheet" href="/asset/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">PC MASTER</div>
+
+        <ul class="nav-links">
+            <li><a href="/home.html">ទំព័រដើម</a></li>
+            <li><a href="/asset/framework/aos/products.html">ផលិតផល</a></li>
+            <li><a href="/asset/framework/aos/gaming-pc.html">កុំព្យូទ័រហ្គេម</a></li>
+            <li><a href="/asset/framework/aos/components.html">គ្រឿងបន្លាស់</a></li>
+            <li><a href="/asset/framework/aos/about.html">អំពីយើង</a></li>
+            <li><a href="/asset/framework/aos/profile.html">ប្រវត្តិរូប</a></li>
+        </ul>
+
+        <a href="/asset/framework/aos/cart.html" class="btn active">កន្ត្រកទំនិញ</a>
+    </nav>
+</header>
+
+<section class="products">
+
+    <h2>កន្ត្រកទំនិញរបស់អ្នក</h2>
+
+    <div id="cartItems" class="product-grid"></div>
+
+    <div style="text-align:center; margin-top:40px;">
+        <h2 id="totalPrice">សរុប: $0</h2>
+
+        <br>
+        <div class="product-buttons">
+        <button class="detail-btn" onclick="clearCart()">
+            សម្អាតកន្ត្រក
+        </button>
+
+        <button class="detail-btn" onclick="checkout()">
+            ទូទាត់ប្រាក់
+        </button>
+        </div>
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>ហាងកុំព្យូទ័រ PC Store</h3>
+            <p>
+                រៀបចំកុំព្យូទ័រលេងហ្គេមក្នុងក្តីស្រមៃរបស់អ្នកជាមួយកុំព្យូទ័រដែលមានសមត្ថភាពខ្ពស់ កាតក្រាហ្វិក អង្គដំណើរការ និងគ្រឿងបន្លាស់ផ្សេងៗក្នុងតម្លៃល្អបំផុត។
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>តំណភ្ជាប់រហ័ស</h3>
+            <a href="/home.html">ទំព័រដើម</a>
+            <a href="/asset/framework/aos/products.html">ផលិតផល</a>
+            <a href="/asset/framework/aos/accessories.html">គ្រឿងបន្សំ</a>
+            <a href="#">ទំនាក់ទំនង</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>សេវាកម្មអតិថិជន</h3>
+            <a href="#">មជ្ឈមណ្ឌលជំនួយ</a>
+            <a href="#">ព័ត៌មានដឹកជញ្ជូន</a>
+            <a href="#">ការប្តូរទំនិញវិញ</a>
+            <a href="#">ការតាមដានការបញ្ជាទិញ</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>ទំនាក់ទំនងយើង</h3>
+            <p>អ៊ីមែល: support@pcstore.com</p>
+            <p>ទូរស័ព្ទ: +855 012 345 678</p>
+            <p>ទីតាំង: រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 PC Store. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </div>
+
+</footer>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let output = "";
+let total = 0;
+
+cart.forEach((item, index) => {
+
+    total += item.price;
+
+    output += `
+        <div class="card">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <h3>${item.name}</h3>
+
+            <p>$${item.price}</p>
+
+            <div class="product-buttons">
+
+                <button class="detail-btn"
+                    onclick="removeItem(${index})">
+                    🗑 លុបចេញ
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+});
+
+document.getElementById("cartItems").innerHTML = output;
+
+document.getElementById("totalPrice").innerHTML =
+"សរុប: $" + total;
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    location.reload();
+
+}
+
+function clearCart(){
+
+    localStorage.removeItem("cart");
+
+    location.reload();
+
+}
+
+function checkout(){
+
+    if(cart.length===0){
+
+        alert("កន្ត្រកទំនិញរបស់អ្នកគឺទទេស្អាត។");
+
+        return;
+
+    }
+
+    alert("សូមអរគុណសម្រាប់ការទិញទំនិញនៅ PC MASTER!");
+
+    localStorage.removeItem("cart");
+
+    window.location.href="/home.html";
+
+}
+
+</script>
+
+</body>
+</html>
